@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Chat 2026 - Free Random Video Chat</title>
+  
+  <!-- Meta Tags for SEO -->
+  <meta name="description" content="Free random video chat with people worldwide. No registration, private, secure. Start chatting now!">
+  <meta name="keywords" content="video chat, random chat, omegle alternative, free chat">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    
+    /* Header */
+    .header {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn:hover {
+      background: #4f46e5;
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      color: #a0aec0;
+      margin-bottom: 2rem;
+    }
+    
+    /* Chat Grid */
+    .chat-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* Video Section */
+    .video-section {
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+    
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .video-box {
+      background: #1e1e2f;
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #4f46e5;
+    }
+    
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #2d2d44, #1a1a2e);
+    }
+    
+    .video-placeholder i {
+      font-size: 3rem;
+      color: #4f46e5;
+      margin-bottom: 1rem;
+    }
+    
+    .video-label {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    
+    /* Controls */
+    .video-controls {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .control-btn {
+      background: #2d2d44;
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .control-btn:hover {
+      background: #4f46e5;
+      transform: scale(1.1);
+    }
+    
+    .control-btn.danger:hover {
+      background: #dc2626;
+    }
+    
+    .start-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+      transition: transform 0.2s;
+    }
+    
+    .start-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    /* Chat Sidebar */
+    .chat-sidebar {
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .sidebar-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #a0aec0;
+    }
+    
+    .online-users {
+      background: #1e1e2f;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .user-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.5rem;
+      border-bottom: 1px solid #2d2d44;
+    }
+    
+    .user-item:last-child {
+      border-bottom: none;
+    }
+    
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+    
+    /* Chat Messages */
+    .chat-messages {
+      flex: 1;
+      background: #1e1e2f;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      height: 300px;
+      overflow-y: auto;
+    }
+    
+    .message {
+      margin-bottom: 1rem;
+      padding: 0.5rem 1rem;
+      background: #2d2d44;
+      border-radius: 12px;
+      max-width: 80%;
+    }
+    
+    .message.own {
+      background: #4f46e5;
+      margin-left: auto;
+    }
+    
+    .message .sender {
+      font-size: 0.8rem;
+      color: #a0aec0;
+      margin-bottom: 0.2rem;
+    }
+    
+    .chat-input-area {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: #1e1e2f;
+      color: white;
+      border: 1px solid #2d2d44;
+    }
+    
+    .chat-input-area button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    
+    /* Room Info */
+    .room-info {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      text-align: center;
+    }
+    
+    .room-link {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .room-link input {
+      flex: 1;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: #1e1e2f;
+      color: white;
+      border: 1px solid #2d2d44;
+    }
+    
+    .copy-btn {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 0 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .feature-card i {
+      font-size: 2.5rem;
+      color: #4f46e5;
+      margin-bottom: 1rem;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .faq-item {
+      margin-bottom: 1.5rem;
+    }
+    
+    .faq-item h3 {
+      color: #4f46e5;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: #a0aec0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 3rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 968px) {
+      .chat-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .features {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-globe"></i> GlobalChat 2026
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="window.location.reload()">
+        <i class="fas fa-sync-alt"></i> New Room
+      </button>
+      <button class="nav-btn" onclick="copyMainLink()">
+        <i class="fas fa-share-alt"></i> Share
+      </button>
+    </div>
+  </div>
+  
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>🎥 Random Video Chat with People Worldwide</h1>
+      <p>Connect instantly with strangers. Free, private, and secure. No registration required.</p>
+    </div>
+    
+    <!-- Chat Grid -->
+    <div class="chat-grid">
+      <!-- Video Section -->
+      <div class="video-section">
+        <div class="video-grid">
+          <div class="video-box">
+            <div class="video-placeholder">
+              <i class="fas fa-user-circle"></i>
+              <span>You</span>
+            </div>
+            <div class="video-label">
+              <i class="fas fa-microphone"></i> Connected
+            </div>
+          </div>
+          <div class="video-box">
+            <div class="video-placeholder">
+              <i class="fas fa-user-friends"></i>
+              <span>Stranger</span>
+            </div>
+            <div class="video-label">
+              <i class="fas fa-circle" style="color: #10b981;"></i> Online
+            </div>
+          </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="video-controls">
+          <button class="control-btn" id="toggleAudio" onclick="toggleAudio()">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button class="control-btn" id="toggleVideo" onclick="toggleVideo()">
+            <i class="fas fa-video"></i>
+          </button>
+          <button class="control-btn" onclick="shareScreen()">
+            <i class="fas fa-desktop"></i>
+          </button>
+          <button class="control-btn danger" onclick="nextStranger()">
+            <i class="fas fa-step-forward"></i>
+          </button>
+        </div>
+        
+        <button class="start-btn" onclick="startChat()">
+          <i class="fas fa-play"></i> Start Chatting Now
+        </button>
+      </div>
+      
+      <!-- Chat Sidebar -->
+      <div class="chat-sidebar">
+        <div class="sidebar-title">
+          <i class="fas fa-users"></i> Online Now (1,247)
+        </div>
+        
+        <div class="online-users">
+          <div class="user-item">
+            <span class="online-dot"></span>
+            <span>User_🇺🇸</span>
+          </div>
+          <div class="user-item">
+            <span class="online-dot"></span>
+            <span>Sarah_🇬🇧</span>
+          </div>
+          <div class="user-item">
+            <span class="online-dot"></span>
+            <span>Alex_🇩🇪</span>
+          </div>
+          <div class="user-item">
+            <span class="online-dot"></span>
+            <span>Maria_🇪🇸</span>
+          </div>
+          <div class="user-item">
+            <span class="online-dot"></span>
+            <span>Ahmed_🇸🇦</span>
+          </div>
+        </div>
+        
+        <!-- Chat Messages -->
+        <div class="sidebar-title">
+          <i class="fas fa-comments"></i> Live Chat
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+          <div class="message">
+            <div class="sender">System</div>
+            Welcome to GlobalChat!
+          </div>
+          <div class="message">
+            <div class="sender">User_🇺🇸</div>
+            Hi everyone!
+          </div>
+          <div class="message own">
+            <div class="sender">You</div>
+            Hello!
+          </div>
+        </div>
+        
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="checkEnter(event)">
+          <button onclick="sendMessage()">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Room Info -->
+    <div class="room-info">
+      <h3>🔗 Your Private Room Link</h3>
+      <p>Share this link with friends to create a private chat</p>
+      <div class="room-link">
+        <input type="text" id="roomLink" value="https://globalchat2026.com/room/your-private-room" readonly>
+        <button class="copy-btn" onclick="copyRoomLink()">
+          <i class="fas fa-copy"></i> Copy
+        </button>
+      </div>
+    </div>
+    
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-card">
+        <i class="fas fa-lock"></i>
+        <h3>Private & Secure</h3>
+        <p>End-to-end encrypted conversations</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Lightning Fast</h3>
+        <p>Instant connections worldwide</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Mobile Friendly</h3>
+        <p>Works on all devices</p>
+      </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section">
+      <h2 style="margin-bottom: 2rem;">❓ Frequently Asked Questions</h2>
+      
+      <div class="faq-item">
+        <h3>🔹 Is this really free?</h3>
+        <p>Yes! 100% free with no hidden charges. HD video and voice included.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h3>🔹 Do I need to register?</h3>
+        <p>No registration required. Just click "Start Chatting" and you're connected.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h3>🔹 Is it safe?</h3>
+        <p>We use AI moderation and encryption. Your privacy is our priority.</p>
+      </div>
+      
+      <div class="faq-item">
+        <h3>🔹 Can I use it on mobile?</h3>
+        <p>Absolutely! Works perfectly on iPhone, Android, and tablets.</p>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2026 GlobalChat. All rights reserved. | <a href="#" style="color: #4f46e5;">Privacy Policy</a> | <a href="#" style="color: #4f46e5;">Terms of Service</a></p>
+    </div>
+  </div>
+  
+  <script>
+    // Room link functions
+    function copyRoomLink() {
+      const link = document.getElementById('roomLink');
+      link.select();
+      document.execCommand('copy');
+      alert('Room link copied!');
+    }
+    
+    function copyMainLink() {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Page link copied!');
+    }
+    
+    // Chat functions
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      if (input.value.trim()) {
+        const messages = document.getElementById('chatMessages');
+        const newMessage = document.createElement('div');
+        newMessage.className = 'message own';
+        newMessage.innerHTML = `<div class="sender">You</div>${input.value}`;
+        messages.appendChild(newMessage);
+        messages.scrollTop = messages.scrollHeight;
+        input.value = '';
+      }
+    }
+    
+    function checkEnter(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    }
+    
+    // Video controls (simulated for demo)
+    function toggleAudio() {
+      const btn = document.getElementById('toggleAudio');
+      btn.classList.toggle('active');
+      if (btn.classList.contains('active')) {
+        btn.style.background = '#4f46e5';
+      } else {
+        btn.style.background = '#2d2d44';
+      }
+    }
+    
+    function toggleVideo() {
+      const btn = document.getElementById('toggleVideo');
+      btn.classList.toggle('active');
+      if (btn.classList.contains('active')) {
+        btn.style.background = '#4f46e5';
+      } else {
+        btn.style.background = '#2d2d44';
+      }
+    }
+    
+    function shareScreen() {
+      alert('Screen sharing would start here in a real app');
+    }
+    
+    function nextStranger() {
+      alert('Finding new stranger...');
+    }
+    
+    function startChat() {
+      alert('Initializing camera and microphone...');
+    }
+  </script>
+</body>
+</html>
